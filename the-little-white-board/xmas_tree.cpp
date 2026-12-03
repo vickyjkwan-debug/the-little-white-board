@@ -15,6 +15,28 @@ void DrawFilledCircle(SDL_Renderer *renderer, float cx, float cy, float radius, 
     }
 }
 
+void DrawBowTie(SDL_Renderer *renderer, SDL_FRect rect, SDL_FColor color) {
+    float cx = rect.x + rect.w * 0.5f;
+    float cy = rect.y - 22.0f;
+
+    SDL_Vertex verts[6] = {
+        // Left wing triangle (tip at cx - 8, cy)
+        { { cx - 21.0f, cy - 8.0f }, color, { 0.0f, 0.0f } },
+        { { cx - 21.0f, cy + 8.0f }, color, { 0.0f, 0.0f } },
+        { { cx - 4.0f,  cy },         color, { 0.0f, 0.0f } },
+
+        // Right wing triangle (tip at cx + 8, cy)
+        { { cx + 4.0f,  cy },         color, { 0.0f, 0.0f } },
+        { { cx + 21.0f, cy - 8.0f }, color, { 0.0f, 0.0f } },
+        { { cx + 21.0f, cy + 8.0f }, color, { 0.0f, 0.0f } },
+    };
+    SDL_RenderGeometry(renderer, NULL, verts, 6, NULL, 0);
+
+    SDL_FRect knot = { cx - 8.0f, cy - 8.0f, 16.0f, 16.0f };
+    SDL_SetRenderDrawColor(renderer, 180, 20, 40, SDL_ALPHA_OPAQUE);
+    SDL_RenderFillRect(renderer, &knot);
+}
+
 SDL_AppResult SDL_AppInit(void **appstate, int argc, char *argv[])
 {
     SDL_SetAppMetadata("Example Renderer Lines", "1.0", "com.example.renderer-lines");
@@ -71,12 +93,21 @@ SDL_AppResult SDL_AppIterate(void *appstate) {
     };
 
     SDL_SetRenderDrawColor(renderer, 15, 25, 50, 0.3);
-    // SDL_SetRenderDrawColor(renderer, 135, 206, 235, SDL_ALPHA_OPAQUE);
+//    SDL_SetRenderDrawColor(renderer, 135, 206, 235, SDL_ALPHA_OPAQUE);
     SDL_RenderClear(renderer);
 
     // moon
     SDL_FColor moon_color = { 255.0f / 255.0f, 245.0f / 255.0f, 180.0f / 255.0, 0.65f};
     DrawFilledCircle(renderer, 550.0f, 70.0f, 35.0f, moon_color);
+    
+    // gift
+    SDL_FRect gift_rect = { 50.0f, 50.0f, 40.0f, 40.0f };
+    SDL_SetRenderDrawColor(renderer, SDL_rand(256), SDL_rand(256), SDL_rand(256), SDL_ALPHA_OPAQUE);
+    SDL_RenderFillRect(renderer, &gift_rect);
+    
+    // bow tie
+    SDL_FColor bow_color = { 0.85f, 0.15f, 0.25f, 1.0f };
+    DrawBowTie(renderer, gift_rect, bow_color);
 
     SDL_RenderGeometry(renderer, NULL, tree_vertices, 9, NULL, 0);
 
