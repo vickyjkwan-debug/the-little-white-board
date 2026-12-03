@@ -7,8 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		048A50B330C1E879007C8A93 /* main.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 04999F6430C0E07400AEE488 /* main.cpp */; };
 		04999F6730C0E07400AEE488 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 04999F6330C0E07400AEE488 /* Assets.xcassets */; };
-		04999F6A30C0E07400AEE488 /* xmas_tree.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 04999F6530C0E07400AEE488 /* xmas_tree.cpp */; };
 		04999F6B30C0E0BC00AEE488 /* SDL3.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 04999F6130C0E07400AEE488 /* SDL3.framework */; };
 		04999F6C30C0E0BC00AEE488 /* SDL3.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 04999F6130C0E07400AEE488 /* SDL3.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
@@ -151,7 +151,7 @@
 		04999F1530C0BC1B00AEE488 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			files = (
-				04999F6A30C0E07400AEE488 /* xmas_tree.cpp in Sources */,
+				048A50B330C1E879007C8A93 /* main.cpp in Sources */,
 			);
 		};
 /* End PBXSourcesBuildPhase section */
